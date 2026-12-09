@@ -186,7 +186,7 @@
       }
       case 'order':
         passed = sameOrder(input.orderIds, answer.rowIds);
-        message = `${input.orderIds.filter((id, index) => id !== answer.rowIds[index]).length} か所の位置が違います。各行の時刻を比較し、最も早い出来事から順番に並べましょう。`;
+        message = '各行の時刻を比較し、最も早い出来事から順番に並べましょう。';
         break;
       case 'choice': {
         passed = input.choiceId === answer.choiceId;

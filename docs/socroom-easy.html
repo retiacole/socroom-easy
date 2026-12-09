@@ -6723,7 +6723,7 @@ globalThis.EASY_EN = {
   " 件足りません。条件に合う資料を見直しましょう。": " more required. Review records matching the conditions.",
   " 件多いです。条件と関係のない資料を見直しましょう。": " extra. Review records unrelated to the conditions.",
   "検索で必要な証拠を残せています。": "Your search keeps the required evidence. ",
-  " か所の位置が違います。各行の時刻を比較し、最も早い出来事から順番に並べましょう。": " positions differ. Compare timestamps and order the events from earliest to latest.",
+  "各行の時刻を比較し、最も早い出来事から順番に並べましょう。": "Compare each row’s timestamp and put the events in order from earliest to latest.",
   "大文字と小文字もログに合わせてください。": "Match the uppercase and lowercase letters in the log as well.",
   "時刻・アカウント・結果・通信元を、ひとつずつ読む。": "Read the time, account, result, and source one field at a time.",
   "検索し、選び、数える。調べる範囲を小さくする。": "Search, select, and count to narrow your investigation.",
@@ -8360,7 +8360,7 @@ if(typeof module!=="undefined"&&module.exports)module.exports=globalThis.EASY_EN
       }
       case 'order':
         passed = sameOrder(input.orderIds, answer.rowIds);
-        message = `${input.orderIds.filter((id, index) => id !== answer.rowIds[index]).length} か所の位置が違います。各行の時刻を比較し、最も早い出来事から順番に並べましょう。`;
+        message = '各行の時刻を比較し、最も早い出来事から順番に並べましょう。';
         break;
       case 'choice': {
         passed = input.choiceId === answer.choiceId;

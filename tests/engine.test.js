@@ -165,11 +165,16 @@ test('shared search normalization uses displayed content and excludes internal r
   }
 });
 
-test('chronology validates full order rather than just selecting the correct set', () => {
+test('chronology validates the order and guides retrying without revealing the number of mismatches', () => {
   const { E, p } = harness(); unlock(E, p, 'order');
-  assert.equal(E.submit(p).passed, false);
-  E.setInput(p, 'order', { orderIds: ['first', 'later', 'middle'] }); assert.equal(E.submit(p).passed, false);
-  assert.match(p.records.order.feedback.message, /2 か所の位置が違います/);
+  const initial = E.submit(p);
+  assert.equal(initial.passed, false);
+  E.setInput(p, 'order', { orderIds: ['first', 'later', 'middle'] });
+  const retry = E.submit(p);
+  assert.equal(retry.passed, false);
+  assert.equal(retry.message, initial.message);
+  assert.match(retry.message, /各行の時刻を比較/);
+  assert.doesNotMatch(retry.message, /\d+/);
   assert.throws(() => E.setInput(p, 'order', { orderIds: ['first', 'later'] }), /すべて/);
   E.setInput(p, 'order', { orderIds: ['first', 'middle', 'later'] }); assert.equal(E.submit(p).passed, true);
 });
