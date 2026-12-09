@@ -129,6 +129,16 @@ test('selection IDs are unique within each interaction and reports declare all t
   }
 });
 
+test('correct report choices are spread across first and later positions',()=>{
+  const reports=D.missions.flatMap(mission=>mission.steps||[mission]).filter(step=>step.kind==='report');
+  for(const group of ['fact','limit','next']){
+    const firstCount=reports.filter(report=>report.choices.find(choice=>choice.group===group).id===report.answer.parts[group]).length;
+    const laterCount=reports.length-firstCount;
+    assert.ok(Math.min(firstCount,laterCount)>=reports.length/3,
+      `${group} answers: ${firstCount} first, ${laterCount} later`);
+  }
+});
+
 test('beginner searches teach evidence-preserving queries and UTC scope excludes advanced exercises',()=>{
   for(const id of ['f1','f2'])assert.equal(D.missions.find(m=>m.id===id).searchMode,'evidence');
   const timestampLesson=D.missions.find(m=>m.id==='r1').learn.join('\n');
